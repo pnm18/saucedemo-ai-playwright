@@ -1,5 +1,4 @@
 import{test, expect} from '../fixtures/base';
-import { LoginPage } from '../pages/LoginPage';
 import {users} from '../test-data/users';
 
 test('standard user can login successfully', async ({ page , loginPage }) => {
@@ -10,7 +9,7 @@ test('standard user can login successfully', async ({ page , loginPage }) => {
 
 );
 
-test('locked out user sees an error message', async ({ page , loginPage }) => {
+test('locked out user sees an error message', async ({ loginPage }) => {
    
     await loginPage.login(users.lockedOut.username, users.lockedOut.password);
    await expect(loginPage.errorMessage).toContainText('Sorry, this user has been locked out.');
