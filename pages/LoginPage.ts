@@ -9,7 +9,7 @@ export class LoginPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.usernameInput = page.getByPlaceholder('Username');
+        this.usernameInput = page.getByRole('textbox' ,{ name: 'Username'});
         this.passwordInput = page.getByPlaceholder('Password');
         this.loginButton =  page.getByRole('button', { name: 'Login' });
         this.errorMessage = page.locator('[data-test="error"]');
